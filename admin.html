@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PerkVault Admin</title>
+<style>
+:root{--navy:#0a1628;--gold:#d4af37;--gold2:#f0d47a;--text:#eef2f8;--muted:#a9b6c9;--card:#12263f;--line:#1f3a5c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Hind Siliguri','Segoe UI',system-ui,sans-serif;background:var(--navy);color:var(--text);line-height:1.6;padding:24px 16px}
+.wrap{max-width:760px;margin:0 auto}
+h1{font-size:28px}h1 span{color:var(--gold)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:18px 0}
+label{display:block;margin:12px 0 4px;color:var(--muted);font-size:14px}
+input,textarea,select{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:#0d1d33;color:var(--text);font-size:15px}
+button{padding:11px 22px;border:0;border-radius:10px;font-weight:700;cursor:pointer;margin:6px 4px 0 0}
+.gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1405}
+.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+.danger{background:#5c1f1f;color:#ffb4b4}
+.note{color:var(--muted);font-size:14px}
+#msg{white-space:pre-wrap;margin-top:12px;color:var(--gold2)}
+.appitem{border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Perk<span>Vault</span> Admin</h1>
+<p class="note">শুধু অনুমতিপ্রাপ্ত admin-দের জন্য। প্রত্যেক admin নিজের GitHub token দিয়ে login করবেন — token শুধু আপনার browser-এ থাকে, কোথাও পাঠানো হয় না।</p>
+
+<div class="card" id="loginCard">
+<label>GitHub Token (fine-grained, এই repo-তে Contents: Read and write)</label>
+<input type="password" id="token" placeholder="github_pat_...">
+<button class="gold" onclick="login()">Login করুন</button>
+<p class="note" style="margin-top:10px">Token বানাতে: GitHub → Settings → Developer settings → Fine-grained tokens → এই repository select করে Contents permission Read and write দিন। Admin হতে হলে repo owner-কে আপনাকে collaborator হিসেবে যোগ করতে হবে।</p>
+</div>
+
+<div id="panel" style="display:none">
+<div class="card">
+<h3>বর্তমান Apps</h3>
+<div id="appList"></div>
+<button class="ghost" onclick="loadApps()">↻ Refresh</button>
+<button class="danger" onclick="logout()">Logout</button>
+</div>
+
+<div class="card">
+<h3 id="formTitle">নতুন App যোগ করুন</h3>
+<input type="hidden" id="editIndex" value="-1">
+<label>App-এর নাম</label><input id="fName">
+<label>Tagline</label><input id="fTagline">
+<label>বিবরণ</label><textarea id="fDesc" rows="3"></textarea>
+<label>Version</label><input id="fVersion" placeholder="v1.0.0">
+<label>Status</label>
+<select id="fStatus"><option value="live">Live</option><option value="soon">Coming soon</option></select>
+<label>Download link (APK upload করলে auto বসবে)</label><input id="fDownload" placeholder="https://...">
+<label>নতুন version-এর APK upload (ঐচ্ছিক)</label>
+<input type="file" id="fFile" accept=".apk">
+<button class="gold" onclick="saveApp()">Save করুন</button>
+<button class="ghost" onclick="resetForm()">Cancel</button>
+</div>
+</div>
+<div id="msg"></div>
+</div>
+
+<script>
+const OWNER='R4D1UL', REPO='perkvault', BRANCH='main';
+let apps=[], appsSha=null;
+const $=id=>document.getElementById(id);
+const token=()=>sessionStorage.getItem('pv_token')||'';
+function msg(t){$('msg').textContent=t}
+async function api(path,opts={}){
+  const r=await fetch('https://api.github.com'+path,{...opts,headers:{'Authorization':'Bearer '+token(),'Accept':'application/vnd.github+json','Content-Type':'application/json',...(opts.headers||{})}});
+  if(!r.ok) throw new Error(r.status+' '+(await r.text()).slice(0,300));
+  return r.json();
+}
+async function login(){
+  const t=$('token').value.trim(); if(!t) return msg('Token দিন।');
+  sessionStorage.setItem('pv_token',t);
+  try{ const me=await api('/user'); msg('স্বাগতম, '+me.login); $('loginCard').style.display='none'; $('panel').style.display='block'; loadApps(); }
+  catch(e){ sessionStorage.removeItem('pv_token'); msg('Login ব্যর্থ: '+e.message); }
+}
+function logout(){sessionStorage.removeItem('pv_token');location.reload()}
+async function loadApps(){
+  try{
+    const f=await api(`/repos/${OWNER}/${REPO}/contents/apps.json?ref=${BRANCH}`);
+    appsSha=f.sha;
+    apps=JSON.parse(decodeURIComponent(escape(atob(f.content.replace(/\n/g,''))))).apps;
+    render();
+  }catch(e){msg('Apps load ব্যর্থ: '+e.message)}
+}
+function render(){
+  $('appList').innerHTML=apps.map((a,i)=>`<div class="appitem"><b>${a.name}</b> — ${a.version} (${a.status})<br><span class="note">${a.tagline}</span><br>
+  <button class="ghost" onclick="editApp(${i})">✏️ Edit</button>
+  <button class="danger" onclick="deleteApp(${i})">🗑 Delete</button></div>`).join('')||'<p class="note">কোনো app নেই।</p>';
+}
+function editApp(i){
+  const a=apps[i]; $('editIndex').value=i; $('formTitle').textContent='Edit: '+a.name;
+  $('fName').value=a.name;$('fTagline').value=a.tagline;$('fDesc').value=a.description;
+  $('fVersion').value=a.version;$('fStatus').value=a.status;$('fDownload').value=a.download;
+  window.scrollTo(0,document.body.scrollHeight);
+}
+function resetForm(){$('editIndex').value=-1;$('formTitle').textContent='নতুন App যোগ করুন';
+  ['fName','fTagline','fDesc','fVersion','fDownload'].forEach(id=>$(id).value='');$('fFile').value='';}
+async function putFile(path,base64,message,sha){
+  const body={message,content:base64,branch:BRANCH}; if(sha) body.sha=sha;
+  return api(`/repos/${OWNER}/${REPO}/contents/${path}`,{method:'PUT',body:JSON.stringify(body)});
+}
+async function saveApps(message){
+  const content=btoa(unescape(encodeURIComponent(JSON.stringify({apps},null,2))));
+  const r=await putFile('apps.json',content,message,appsSha);
+  appsSha=r.content.sha;
+}
+async function saveApp(){
+  try{
+    msg('Save হচ্ছে...');
+    const i=parseInt($('editIndex').value);
+    let download=$('fDownload').value.trim();
+    const file=$('fFile').files[0];
+    if(file){
+      const buf=await file.arrayBuffer();
+      let bin='';const bytes=new Uint8Array(buf);
+      for(let j=0;j<bytes.length;j+=32768) bin+=String.fromCharCode.apply(null,bytes.subarray(j,j+32768));
+      const path='downloads/'+file.name.replace(/\s+/g,'-');
+      let sha=null;
+      try{ sha=(await api(`/repos/${OWNER}/${REPO}/contents/${path}?ref=${BRANCH}`)).sha; }catch(e){}
+      await putFile(path,btoa(bin),'Upload '+file.name,sha);
+      download='https://'+OWNER.toLowerCase()+'.github.io/'+REPO+'/'+path;
+    }
+    const app={name:$('fName').value.trim(),tagline:$('fTagline').value.trim(),description:$('fDesc').value.trim(),
+      version:$('fVersion').value.trim(),download,status:$('fStatus').value};
+    if(!app.name) return msg('App-এর নাম দিন।');
+    if(i>=0) apps[i]=app; else apps.push(app);
+    await saveApps((i>=0?'Update ':'Add ')+app.name+' '+app.version);
+    render(); resetForm(); msg('✅ Save হয়েছে। Website update হতে 1-2 মিনিট লাগতে পারে।');
+  }catch(e){msg('ব্যর্থ: '+e.message)}
+}
+async function deleteApp(i){
+  if(!confirm(apps[i].name+' delete করবেন?')) return;
+  try{ const name=apps[i].name; apps.splice(i,1); await saveApps('Remove '+name); render(); msg('✅ Delete হয়েছে।'); }
+  catch(e){msg('ব্যর্থ: '+e.message)}
+}
+if(token()){ $('loginCard').style.display='none'; $('panel').style.display='block'; loadApps(); }
+</script>
+</body>
+</html>

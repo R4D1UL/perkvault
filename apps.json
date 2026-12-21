@@ -1,0 +1,20 @@
+{
+  "apps": [
+    {
+      "name": "PerkVault AC",
+      "tagline": "ব্যক্তিগত ও ব্যবসার হিসাব এক app-এ",
+      "description": "Personal ও Business হিসাব আলাদা, Taka ও Dollar একসাথে, Gmail login ও Drive sync, encrypted vault ও fingerprint unlock।",
+      "version": "v3.7.7",
+      "download": "https://t.me/perkvaultac",
+      "status": "live"
+    },
+    {
+      "name": "StockDash Pro",
+      "tagline": "দোকানের stock ও বিক্রির হিসাব",
+      "description": "Stock, বিক্রি, customer বাকি ও supplier হিসাবের app। শীঘ্রই আসছে।",
+      "version": "coming soon",
+      "download": "https://t.me/perkvaultacgroup",
+      "status": "soon"
+    }
+  ]
+}
