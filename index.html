@@ -3,90 +3,220 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PerkVault — Digital Rewards & Services</title>
-<meta name="description" content="PerkVault — digital rewards, services ও নিজস্ব app-এর official website।">
+<title>PerkVault — Digital Rewards, Services & Apps</title>
+<meta name="description" content="PerkVault — digital rewards, gift card, premium subscription, Telegram Stars, virtual card, game top-up, crypto/dollar service, নিরাপদ admin deal ও নিজস্ব app PerkVault AC-এর official website।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0a1628;--navy2:#10233f;--gold:#d4af37;--gold2:#f0d47a;--text:#eef2f8;--muted:#a9b6c9;--card:#12263f;--line:#1f3a5c}
+:root{--navy:#070f22;--navy2:#0d1d3d;--gold:#f5c542;--gold2:#ffe08a;--violet:#7c5cff;--cyan:#22d3ee;--pink:#f472b6;--green:#34d399;--orange:#fb923c;--text:#f2f5fc;--muted:#aebbd6;--card:rgba(255,255,255,.045);--line:rgba(255,255,255,.11)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Hind Siliguri','Segoe UI',system-ui,sans-serif;background:var(--navy);color:var(--text);line-height:1.65}
+html{scroll-behavior:smooth}
+body{font-family:'Hind Siliguri','Inter',system-ui,sans-serif;background:var(--navy);color:var(--text);line-height:1.7;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-header{position:sticky;top:0;background:rgba(10,22,40,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
-nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
-.logo{font-size:24px;font-weight:800;letter-spacing:.5px}
-.logo span{color:var(--gold)}
-.navlinks{display:flex;gap:22px;font-size:15px;color:var(--muted)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px;position:relative;z-index:2}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;pointer-events:none}
+header{position:sticky;top:0;background:rgba(7,15,34,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:20}
+nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:14px}
+.logo{font-family:Inter;font-size:25px;font-weight:900;letter-spacing:.4px}
+.logo span{background:linear-gradient(90deg,var(--gold),var(--orange),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.navlinks{display:flex;gap:20px;font-size:15px;color:var(--muted);flex-wrap:wrap}
 .navlinks a:hover{color:var(--gold2)}
-.hero{text-align:center;padding:84px 0 64px;background:radial-gradient(700px 340px at 50% -60px,rgba(212,175,55,.18),transparent)}
-.hero h1{font-size:52px;font-weight:800}
-.hero h1 span{color:var(--gold)}
-.hero p{color:var(--muted);max-width:640px;margin:16px auto 30px;font-size:18px}
-.btn{display:inline-block;padding:13px 28px;border-radius:12px;font-weight:700;margin:4px}
-.btn.gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1405}
-.btn.ghost{border:1px solid var(--line);color:var(--text)}
-section{padding:56px 0}
-h2{font-size:32px;margin-bottom:8px}
-h2 span{color:var(--gold)}
-.sub{color:var(--muted);margin-bottom:30px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
-.card h3{margin-bottom:8px;font-size:19px}
+.hero{text-align:center;padding:92px 0 70px;position:relative}
+.hero .badge{display:inline-block;padding:6px 16px;border:1px solid rgba(245,197,66,.45);border-radius:999px;color:var(--gold2);font-size:14px;background:rgba(245,197,66,.08);margin-bottom:22px}
+.hero h1{font-family:Inter;font-size:64px;font-weight:900;line-height:1.08}
+.hero h1 .grad{background:linear-gradient(92deg,var(--gold) 0%,var(--orange) 30%,var(--pink) 58%,var(--violet) 82%,var(--cyan) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);max-width:720px;margin:20px auto 32px;font-size:19px}
+.btn{display:inline-block;padding:14px 30px;border-radius:14px;font-weight:700;margin:5px;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.gold{background:linear-gradient(135deg,var(--gold),var(--orange));color:#241703;box-shadow:0 10px 30px rgba(245,197,66,.28)}
+.btn.violet{background:linear-gradient(135deg,var(--violet),var(--pink));color:#fff;box-shadow:0 10px 30px rgba(124,92,255,.3)}
+.btn.ghost{border:1px solid var(--line);color:var(--text);background:rgba(255,255,255,.04)}
+.chips{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:42px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 22px;min-width:150px}
+.chip b{display:block;font-family:Inter;font-size:22px}
+.chip small{color:var(--muted)}
+.chip:nth-child(1) b{color:var(--gold)}.chip:nth-child(2) b{color:var(--cyan)}.chip:nth-child(3) b{color:var(--pink)}.chip:nth-child(4) b{color:var(--green)}
+section{padding:62px 0;position:relative}
+.kicker{color:var(--cyan);font-weight:700;letter-spacing:2px;font-size:13px;text-transform:uppercase}
+h2{font-size:36px;margin:6px 0 8px;line-height:1.25}
+h2 span{background:linear-gradient(90deg,var(--gold),var(--pink),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);margin-bottom:32px;max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-4px)}
+.card .icon{width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:27px;margin-bottom:14px}
+.card h3{margin-bottom:8px;font-size:20px}
 .card p{color:var(--muted);font-size:15px}
-.card .ver{display:inline-block;background:rgba(212,175,55,.15);color:var(--gold2);padding:2px 10px;border-radius:20px;font-size:13px;margin:10px 0}
-.card .dl{display:block;text-align:center;margin-top:14px;padding:11px;border-radius:10px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1405;font-weight:700}
+.i-gold{background:linear-gradient(135deg,rgba(245,197,66,.28),rgba(251,146,60,.18))}
+.i-violet{background:linear-gradient(135deg,rgba(124,92,255,.32),rgba(244,114,182,.18))}
+.i-cyan{background:linear-gradient(135deg,rgba(34,211,238,.28),rgba(52,211,153,.16))}
+.i-pink{background:linear-gradient(135deg,rgba(244,114,182,.3),rgba(124,92,255,.18))}
+.i-green{background:linear-gradient(135deg,rgba(52,211,153,.28),rgba(34,211,238,.15))}
+.i-orange{background:linear-gradient(135deg,rgba(251,146,60,.3),rgba(245,197,66,.16))}
+.card .ver{display:inline-block;background:rgba(245,197,66,.15);color:var(--gold2);padding:2px 12px;border-radius:20px;font-size:13px;margin:12px 0;font-weight:700}
+.card .dl{display:block;text-align:center;margin-top:16px;padding:12px;border-radius:12px;background:linear-gradient(135deg,var(--gold),var(--orange));color:#241703;font-weight:700}
 .card .dl.soon{background:var(--navy2);color:var(--muted);border:1px solid var(--line)}
-.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.links a{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;text-align:center;font-weight:700}
-.links a small{display:block;color:var(--muted);font-weight:400;margin-top:4px}
-footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:var(--muted);font-size:14px}
-@media(max-width:640px){.hero h1{font-size:38px}.navlinks{display:none}}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;counter-reset:step}
+.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px}
+.step::before{counter-increment:step;content:counter(step);display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;font-family:Inter;font-weight:900;font-size:19px;color:#14100a;background:linear-gradient(135deg,var(--gold),var(--orange));margin-bottom:14px}
+.step h3{margin-bottom:6px}.step p{color:var(--muted);font-size:15px}
+.panel{background:linear-gradient(135deg,rgba(124,92,255,.16),rgba(34,211,238,.08) 55%,rgba(245,197,66,.1));border:1px solid var(--line);border-radius:24px;padding:36px}
+.panel ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px 28px;margin-top:18px}
+.panel li{color:var(--muted);padding-left:28px;position:relative}
+.panel li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:900}
+.panel li b{color:var(--text)}
+.warn{border-left:4px solid var(--gold);background:rgba(245,197,66,.08);border-radius:0 14px 14px 0;padding:16px 20px;margin-top:22px;color:#f7e7bd}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:700;font-size:17px}
+details p{color:var(--muted);margin-top:10px}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.links a{border:1px solid var(--line);border-radius:20px;padding:26px;text-align:center;font-weight:700;font-size:18px;transition:transform .15s}
+.links a:hover{transform:translateY(-4px)}
+.links a small{display:block;color:var(--muted);font-weight:400;margin-top:5px;font-size:14px}
+.links a:nth-child(1){background:linear-gradient(150deg,rgba(34,211,238,.2),rgba(124,92,255,.1))}
+.links a:nth-child(2){background:linear-gradient(150deg,rgba(244,114,182,.2),rgba(251,146,60,.1))}
+.links a:nth-child(3){background:linear-gradient(150deg,rgba(52,211,153,.2),rgba(34,211,238,.1))}
+.links a:nth-child(4){background:linear-gradient(150deg,rgba(245,197,66,.22),rgba(244,114,182,.1))}
+footer{border-top:1px solid var(--line);padding:34px 0;text-align:center;color:var(--muted);font-size:14px}
+footer a{color:var(--gold2)}
+@media(max-width:680px){.hero h1{font-size:42px}.navlinks{display:none}h2{font-size:29px}.panel{padding:24px}}
 </style>
 </head>
 <body>
 <header><div class="wrap"><nav>
 <div class="logo">Perk<span>Vault</span></div>
 <div class="navlinks">
-<a href="#services">সেবা</a><a href="#apps">Apps</a><a href="#community">Community</a><a href="privacy.html">Privacy</a>
+<a href="#about">আমাদের সম্পর্কে</a><a href="#services">সেবা</a><a href="#apps">Apps</a><a href="#install">Install গাইড</a><a href="#security">নিরাপত্তা</a><a href="#faq">FAQ</a><a href="#community">Community</a><a href="ratul.html">Founder</a>
 </div>
 </nav></div></header>
 
-<div class="hero"><div class="wrap">
-<h1>Perk<span>Vault</span></h1>
-<p>Digital rewards, নির্ভরযোগ্য service আর নিজস্ব app — সব এক জায়গায়। নিরাপদ লেনদেন, দ্রুত support, আর প্রতিদিনের হিসাবের সহজ সমাধান।</p>
-<a class="btn gold" href="#apps">আমাদের Apps দেখুন</a>
-<a class="btn ghost" href="https://t.me/perkvaultacgroup">Community Group</a>
+<div class="hero">
+<div class="blob" style="width:420px;height:420px;background:#7c5cff;top:-160px;left:-120px"></div>
+<div class="blob" style="width:380px;height:380px;background:#f5c542;top:-120px;right:-100px"></div>
+<div class="blob" style="width:300px;height:300px;background:#22d3ee;bottom:-160px;left:42%"></div>
+<div class="wrap">
+<span class="badge">🇧🇩 Bangladesh থেকে পরিচালিত · Official Website</span>
+<h1>Perk<span class="grad">Vault</span></h1>
+<p>Digital rewards, gift card, premium subscription, Telegram Stars, virtual card, game top-up আর crypto/dollar service — সঙ্গে নিজস্ব app <b>PerkVault AC</b>। নিরাপদ লেনদেন, পরিষ্কার নিয়ম, আর দ্রুত support — সব এক জায়গায়।</p>
+<a class="btn gold" href="#apps">📱 App Download করুন</a>
+<a class="btn violet" href="https://t.me/perkvaultacgroup">👥 Community-তে যোগ দিন</a>
+<a class="btn ghost" href="#services">সেবাগুলো দেখুন</a>
+<div class="chips">
+<div class="chip"><b>8+</b><small>ধরনের digital service</small></div>
+<div class="chip"><b>1</b><small>নিজস্ব live app (PerkVault AC)</small></div>
+<div class="chip"><b>10%</b><small>admin deal fee — আগেই পরিষ্কার</small></div>
+<div class="chip"><b>24/7</b><small>support bot instant reply</small></div>
+</div>
 </div></div>
 
-<section id="services"><div class="wrap">
-<h2>আমাদের <span>সেবা</span></h2>
-<p class="sub">PerkVault-এর মাধ্যমে যেসব service পাবেন</p>
+<section id="about"><div class="wrap">
+<div class="kicker">About PerkVault</div>
+<h2>PerkVault <span>কী, কেন?</span></h2>
+<p class="sub">PerkVault হলো Bangladesh-ভিত্তিক একটি digital rewards ও services উদ্যোগ। অনলাইনে dollar, gift card, premium subscription কিংবা game top-up কিনতে গিয়ে অনেকেই প্রতারণার শিকার হন, আবার নিজের হিসাব রাখতেও হিমশিম খান। PerkVault এই দুই সমস্যারই সমাধান নিয়ে কাজ করে — একদিকে নির্ভরযোগ্য service ও নিরাপদ admin deal, অন্যদিকে নিজের তৈরি হিসাবের app।</p>
 <div class="grid">
-<div class="card"><h3>🎁 Digital Rewards</h3><p>Play Points, gift card, coupon ও premium subscription সংক্রান্ত service।</p></div>
-<div class="card"><h3>💱 Dollar ও Crypto</h3><p>Binance, Telegram Stars, virtual card ও dollar সংক্রান্ত নির্ভরযোগ্য সহায়তা।</p></div>
-<div class="card"><h3>🎮 Game Top-up</h3><p>জনপ্রিয় game-এর top-up ও in-game item দ্রুত ও নিরাপদে।</p></div>
-<div class="card"><h3>🛡️ Admin Deal</h3><p>নিরাপদ লেনদেনের জন্য admin-এর মাধ্যমে deal — প্রতারণা থেকে সুরক্ষা।</p></div>
+<div class="card"><div class="icon i-gold">🎯</div><h3>আমাদের লক্ষ্য</h3><p>সাধারণ user-এর জন্য digital service কেনাকাটা নিরাপদ, সহজ ও স্বচ্ছ করা — যাতে টাকা দিয়ে কেউ ঠকে না যান।</p></div>
+<div class="card"><div class="icon i-violet">🤝</div><h3>বিশ্বাসই মূলধন</h3><p>প্রতিটি deal-এ নিয়ম আগেই পরিষ্কার করা হয়, payment-এর screenshot proof রাখা হয়, আর admin-এর মাধ্যমে লেনদেনে দুই পক্ষই সুরক্ষিত থাকেন।</p></div>
+<div class="card"><div class="icon i-cyan">📱</div><h3>নিজস্ব প্রযুক্তি</h3><p>শুধু service নয় — PerkVault নিজের app, Telegram bot ও automation system তৈরি করে, যাতে support ও update পৌঁছে যায় মুহূর্তে।</p></div>
+<div class="card"><div class="icon i-pink">👥</div><h3>Community-চালিত</h3><p>Telegram channel ও group-এ প্রতিদিন update, অফার, সতর্কবার্তা ও user-দের প্রশ্নের উত্তর দেওয়া হয়।</p></div>
 </div>
 </div></section>
 
+<section id="services"><div class="wrap">
+<div class="kicker">Our Services</div>
+<h2>আমাদের <span>সেবাসমূহ</span></h2>
+<p class="sub">PerkVault-এর মাধ্যমে যেসব service পাবেন — প্রতিটিতেই পরিষ্কার দাম, আগাম নিয়ম ও admin support।</p>
+<div class="grid">
+<div class="card"><div class="icon i-gold">🎁</div><h3>Digital Rewards</h3><p>Google Play Points, gift card (GPC), coupon ও বিভিন্ন reward সংক্রান্ত service — সঠিক নিয়মে, নিরাপদভাবে।</p></div>
+<div class="card"><div class="icon i-violet">⭐</div><h3>Premium Subscription</h3><p>YouTube Premium, Telegram Premiumসহ জনপ্রিয় premium subscription সুবিধাজনক উপায়ে নেওয়ার সহায়তা।</p></div>
+<div class="card"><div class="icon i-cyan">✈️</div><h3>Telegram Stars</h3><p>Telegram Stars কেনা ও ব্যবহার সংক্রান্ত সহায়তা — channel/group-এর update দেখে নিন সর্বশেষ তথ্য।</p></div>
+<div class="card"><div class="icon i-pink">💳</div><h3>Virtual Card</h3><p>অনলাইন payment-এর জন্য virtual card সংক্রান্ত তথ্য ও সহায়তা, সতর্কতা ও সীমাবদ্ধতাসহ পরিষ্কারভাবে জানানো হয়।</p></div>
+<div class="card"><div class="icon i-green">🎮</div><h3>Game Top-up</h3><p>জনপ্রিয় game-এর top-up ও in-game item দ্রুত ও নিরাপদে — সঠিক ID/UID যাচাই করে delivery।</p></div>
+<div class="card"><div class="icon i-orange">💱</div><h3>Crypto ও Dollar Service</h3><p>Binanceসহ crypto/dollar সংক্রান্ত নির্ভরযোগ্য সহায়তা ও দিকনির্দেশনা। নিজের account-এর নিরাপত্তা সবসময় নিজের হাতে — password/OTP কখনো কারও সঙ্গে নয়।</p></div>
+<div class="card"><div class="icon i-gold">🛡️</div><h3>Admin Deal Mediation</h3><p>ক্রেতা-বিক্রেতার মধ্যে নিরাপদ লেনদেনের জন্য admin middleman system। প্রতি deal-এ মাত্র 10% fee, যা deal শুরুর আগেই নির্ধারণ করা হয়।</p></div>
+<div class="card"><div class="icon i-violet">📊</div><h3>নিজস্ব App</h3><p>PerkVault AC — personal ও business হিসাব, encrypted vault ও Drive syncসহ সম্পূর্ণ free app। নিচে Apps section-এ দেখুন।</p></div>
+</div>
+</div></section>
+
+<section id="deal"><div class="wrap">
+<div class="kicker">Safe Deal System</div>
+<h2>Admin Deal <span>কীভাবে কাজ করে?</span></h2>
+<p class="sub">অপরিচিত কারও সঙ্গে সরাসরি টাকা পাঠানো ঝুঁকিপূর্ণ। PerkVault admin deal-এ টাকা admin-এর কাছে নিরাপদ থাকে, product বুঝে পাওয়ার পরই release হয়।</p>
+<div class="steps">
+<div class="step"><h3>Deal group তৈরি</h3><p>ক্রেতা, বিক্রেতা ও admin — তিনজনকে নিয়ে একটি group তৈরি হয়। সব আলোচনা group-এর ভেতরেই হয়, inbox-এ নয়।</p></div>
+<div class="step"><h3>নিয়ম ও fee নির্ধারণ</h3><p>Payment পদ্ধতি, product-এ সমস্যা হলে দায়ভার কার, আর 10% fee কার কাছ থেকে কাটা হবে — সব deal শুরুর আগেই ঠিক করা হয়।</p></div>
+<div class="step"><h3>Product বুঝিয়ে দেওয়া</h3><p>বিক্রেতা ক্রেতাকে product বুঝিয়ে দেন। দুই পক্ষই group-এ confirm করেন সব ঠিক আছে।</p></div>
+<div class="step"><h3>Payment release</h3><p>উভয়ের confirmation-এর পরেই admin payment release করেন এবং screenshot proof group-এ দেওয়া হয়।</p></div>
+</div>
+<div class="warn">⚠️ সতর্কতা: PerkVault admin কখনো আপনার Gmail password, OTP, PIN, CVV, seed phrase বা private key চাইবেন না। কেউ চাইলে তিনি ভুয়া — সঙ্গে সঙ্গে group-এ জানান।</div>
+</div></section>
+
 <section id="apps"><div class="wrap">
-<h2>আমাদের <span>Apps</span></h2>
-<p class="sub">PerkVault-এর তৈরি appসমূহ — এখান থেকে সরাসরি download করুন</p>
+<div class="kicker">Our Apps</div>
+<h2>PerkVault-এর <span>Apps</span></h2>
+<p class="sub">আমাদের তৈরি appসমূহ — official Telegram channel থেকেই download করুন, অন্য কোথাও থেকে নয়।</p>
 <div class="grid" id="appGrid"></div>
 </div></section>
 
+<section id="install"><div class="wrap">
+<div class="kicker">Install Guide</div>
+<h2>App <span>Install করার সঠিক নিয়ম</span></h2>
+<p class="sub">PerkVault AC এখন Telegram channel থেকে সরাসরি install করতে হয়। ভুল জায়গা থেকে open করলে Play Protect আটকে দিতে পারে — তাই এই ধাপগুলো অনুসরণ করুন।</p>
+<div class="steps">
+<div class="step"><h3>Channel-এ যান</h3><p>Official Telegram channel <a href="https://t.me/perkvaultac" style="color:var(--gold2)">@perkvaultac</a>-এ ঢুকে সর্বশেষ <b>PerkVault-AC-v3.7.7.apk</b> file-টি খুঁজুন।</p></div>
+<div class="step"><h3>Telegram থেকেই install</h3><p>APK file-টিতে Telegram-এর ভেতরেই tap করে install দিন। <b>Files by Google / Google folder থেকে open করবেন না</b> — সেখানে Play Protect আটকে দেয়।</p></div>
+<div class="step"><h3>Permission দিন</h3><p>Telegram-এর unknown-app install permission চাইলে allow করুন। Vivo/iQOO ফোনে Telegram থেকে সরাসরি install সাধারণত সহজে হয়ে যায়।</p></div>
+<div class="step"><h3>Warning এলে</h3><p>Play Protect warning এলে <b>More details → Install anyway</b>, অথবা <b>Install without scanning</b> option-টি বেছে নিন।</p></div>
+</div>
+<div class="warn">🔒 শুধু official channel @perkvaultac-এর file-ই install করুন। অপরিচিত কারও পাঠানো APK কখনো install করবেন না।</div>
+</div></section>
+
+<section id="security"><div class="wrap">
+<div class="panel">
+<div class="kicker">Security & Privacy</div>
+<h2>আপনার তথ্য <span>আপনার কাছেই</span></h2>
+<p style="color:var(--muted)">PerkVault AC এমনভাবে তৈরি, যাতে আপনার হিসাব ও গোপন তথ্য অন্য কারও হাতে না যায় — এমনকি আমাদের হাতেও নয়।</p>
+<ul>
+<li><b>নিজের Gmail, নিজের Drive:</b> login আপনার নিজের Gmail দিয়ে, data sync হয় আপনার নিজের Google Drive-এর app data folder-এ।</li>
+<li><b>AES-GCM 256 encrypted vault:</b> card ও bank তথ্য শক্তিশালী encryption-এ সংরক্ষিত, plain text-এ নয়।</li>
+<li><b>Fingerprint unlock:</b> fingerprint শুধু unlock-এর জন্য — password/PIN বদলাতে পুরোনো password বা recovery লাগবেই।</li>
+<li><b>Screenshot block:</b> vault screen-এ screenshot নেওয়া যায় না।</li>
+<li><b>Auto-lock ও সুরক্ষা:</b> কিছুক্ষণ ব্যবহার না করলে app নিজে lock হয়ে যায়, বারবার ভুল চেষ্টায় অপেক্ষা করতে হয়।</li>
+<li><b>Recovery key:</b> নিজের recovery key/words নিরাপদ জায়গায় লিখে রাখুন — হারালে vault ফেরত পাওয়া কঠিন।</li>
+<li><b>Crypto নিরাপত্তা:</b> app-এ শুধু public address/UID রাখুন — seed phrase, private key, password বা 2FA কখনো নয়।</li>
+<li><b>Admin কখনো চাইবেন না:</b> Gmail password, OTP, vault PIN, CVV, seed বা private key — কেউ চাইলে তিনি প্রতারক।</li>
+</ul>
+<p style="margin-top:20px"><a href="privacy.html" style="color:var(--gold2);font-weight:700">📄 সম্পূর্ণ Privacy Policy পড়ুন →</a></p>
+</div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+<div class="kicker">FAQ</div>
+<h2>সাধারণ <span>জিজ্ঞাসা</span></h2>
+<p class="sub">সবচেয়ে বেশি জিজ্ঞেস করা প্রশ্নগুলোর উত্তর।</p>
+<details><summary>PerkVault AC কি free?</summary><p>হ্যাঁ, সম্পূর্ণ free। Official Telegram channel @perkvaultac থেকে download করে install করলেই ব্যবহার করা যায়।</p></details>
+<details><summary>App-টা কি GPC বা coupon কেনার জন্য?</summary><p>না। PerkVault AC দৈনন্দিন হিসাব-নিকাশের app — personal ও business হিসাব আলাদা করে রাখা, Taka ও Dollar দুটোই, সঙ্গে encrypted vault, wallet ও calculator।</p></details>
+<details><summary>ফোন বদলালে হিসাব কি ফিরে পাব?</summary><p>হ্যাঁ। Gmail login করলেই আপনার নিজের Google Drive থেকে হিসাব auto-restore হয়ে যাবে।</p></details>
+<details><summary>Install করতে গিয়ে warning আসছে, কী করব?</summary><p>APK-টি Telegram-এর ভেতর থেকে install দিন, Files by Google থেকে নয়। Warning এলে More details → Install anyway অথবা Install without scanning বেছে নিন। বিস্তারিত উপরের Install গাইডে আছে।</p></details>
+<details><summary>Admin deal-এ fee কত?</summary><p>প্রতি deal-এ deal-এর পরিমাণের 10% fee। Fee কার কাছ থেকে কাটা হবে, তা deal শুরুর আগেই দুই পক্ষের সম্মতিতে নির্ধারণ করা হয়।</p></details>
+<details><summary>StockDash Pro কবে আসবে?</summary><p>দোকানের stock ও বিক্রির হিসাবের app StockDash Pro শীঘ্রই আসছে। Launch-এর খবর পেতে community group-এ যুক্ত থাকুন।</p></details>
+<details><summary>সাহায্য দরকার হলে কোথায় যাব?</summary><p>Support bot @perkvaultacbot-এ instant reply পাবেন, অথবা community group @perkvaultacgroup-এ প্রশ্ন করুন।</p></details>
+</div></section>
+
 <section id="community"><div class="wrap">
+<div class="kicker">Community & Support</div>
 <h2>Official <span>Community</span></h2>
-<p class="sub">Update, সাহায্য আর আলোচনার জন্য যুক্ত থাকুন</p>
+<p class="sub">Update, download, সাহায্য আর আলোচনার জন্য যুক্ত থাকুন — সব official link একসাথে।</p>
 <div class="links">
-<a href="https://t.me/perkvaultac">📢 Official Channel<small>@perkvaultac — update ও download</small></a>
+<a href="https://t.me/perkvaultac">📢 Official Channel<small>@perkvaultac — update ও app download</small></a>
 <a href="https://t.me/perkvaultacgroup">👥 Community Group<small>@perkvaultacgroup — প্রশ্ন ও আলোচনা</small></a>
 <a href="https://t.me/perkvaultacbot">🤖 Support Bot<small>@perkvaultacbot — instant সাহায্য</small></a>
+<a href="ratul.html">👤 Founder-এর পরিচিতি<small>Radiul Islam Ratul — কাজ ও skill</small></a>
 </div>
 </div></section>
 
 <footer><div class="wrap">
-© 2026 PerkVault — Radiul Islam Ratul & Sung Jinwoo. All rights reserved.<br>
-<a href="privacy.html" style="color:var(--gold2)">Privacy Policy</a> · <a href="admin.html" style="color:var(--muted)">Admin</a>
+© 2026 PerkVault — Digital Rewards, Services & Apps. All rights reserved.<br>
+<a href="privacy.html">Privacy Policy</a> · <a href="ratul.html">Founder</a> · <a href="https://t.me/perkvaultac">Telegram Channel</a> · <a href="admin.html" style="color:var(--muted)">Admin</a>
 </div></footer>
 
 <script>
@@ -94,12 +224,12 @@ fetch('apps.json').then(r=>r.json()).then(d=>{
   document.getElementById('appGrid').innerHTML = d.apps.map(a=>`
     <div class="card">
       <h3>${a.name}</h3>
-      <p><b>${a.tagline}</b></p>
+      <p><b style="color:var(--text)">${a.tagline}</b></p>
       <span class="ver">${a.version}</span>
       <p>${a.description}</p>
-      <a class="dl ${a.status==='soon'?'soon':''}" href="${a.download}">${a.status==='soon'?'শীঘ্রই আসছে':'⬇ Download করুন'}</a>
+      <a class="dl ${a.status==='soon'?'soon':''}" href="${a.download}">${a.status==='soon'?'শীঘ্রই আসছে':'⬇ Telegram থেকে Download করুন'}</a>
     </div>`).join('');
-}).catch(()=>{document.getElementById('appGrid').innerHTML='<p>Apps load করা যাচ্ছে না।</p>'});
+}).catch(()=>{document.getElementById('appGrid').innerHTML='<p>Apps load করা যাচ্ছে না। Official channel: <a href="https://t.me/perkvaultac" style="color:var(--gold2)">@perkvaultac</a></p>'});
 </script>
 </body>
 </html>

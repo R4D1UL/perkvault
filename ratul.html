@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radiul Islam Ratul — Founder of PerkVault · App Builder · Creator</title>
+<meta name="description" content="Radiul Islam Ratul — Founder of PerkVault, builder of PerkVault AC, MR. Unknown Gamerz creator ও Verified Supercell Creator। কাজ, project ও skill-এর পরিচিতি।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0716;--gold:#f5c542;--orange:#fb923c;--violet:#8b5cf6;--pink:#ec4899;--cyan:#22d3ee;--green:#34d399;--text:#f4f1fc;--muted:#b6aed4;--card:rgba(255,255,255,.045);--line:rgba(255,255,255,.11)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Hind Siliguri','Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px;position:relative;z-index:2}
+.blob{position:absolute;border-radius:50%;filter:blur(95px);opacity:.5;pointer-events:none}
+header{position:sticky;top:0;background:rgba(11,7,22,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:20}
+nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:14px}
+.logo{font-family:Inter;font-size:23px;font-weight:900}
+.logo span{background:linear-gradient(90deg,var(--violet),var(--pink),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
+.navlinks{display:flex;gap:20px;font-size:15px;color:var(--muted);flex-wrap:wrap}
+.navlinks a:hover{color:#fbcfe8}
+.hero{text-align:center;padding:90px 0 66px;position:relative}
+.avatar{width:118px;height:118px;margin:0 auto 24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:Inter;font-size:52px;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--violet),var(--pink) 55%,var(--orange));box-shadow:0 18px 45px rgba(236,72,153,.35);border:3px solid rgba(255,255,255,.25)}
+.hero .badge{display:inline-block;padding:6px 16px;border:1px solid rgba(236,72,153,.5);border-radius:999px;color:#fbcfe8;font-size:14px;background:rgba(236,72,153,.09);margin-bottom:20px}
+.hero h1{font-family:Inter;font-size:56px;font-weight:900;line-height:1.1}
+.hero h1 .grad{background:linear-gradient(92deg,var(--cyan),var(--violet) 35%,var(--pink) 65%,var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .role{font-size:21px;color:#e9d5ff;margin-top:12px;font-weight:600}
+.hero p{color:var(--muted);max-width:720px;margin:18px auto 32px;font-size:18px}
+.btn{display:inline-block;padding:14px 30px;border-radius:14px;font-weight:700;margin:5px;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.main{background:linear-gradient(135deg,var(--violet),var(--pink));color:#fff;box-shadow:0 10px 30px rgba(139,92,246,.35)}
+.btn.gold{background:linear-gradient(135deg,var(--gold),var(--orange));color:#241703}
+.btn.ghost{border:1px solid var(--line);background:rgba(255,255,255,.04)}
+.chips{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:42px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 22px;min-width:165px}
+.chip b{display:block;font-family:Inter;font-size:20px}
+.chip small{color:var(--muted)}
+.chip:nth-child(1) b{color:var(--gold)}.chip:nth-child(2) b{color:var(--pink)}.chip:nth-child(3) b{color:var(--cyan)}.chip:nth-child(4) b{color:var(--green)}
+section{padding:60px 0;position:relative}
+.kicker{color:var(--pink);font-weight:700;letter-spacing:2px;font-size:13px;text-transform:uppercase}
+h2{font-size:35px;margin:6px 0 8px;line-height:1.25}
+h2 span{background:linear-gradient(90deg,var(--violet),var(--pink),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);margin-bottom:32px;max-width:780px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;transition:transform .15s}
+.card:hover{transform:translateY(-4px)}
+.card .icon{width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:27px;margin-bottom:14px}
+.card h3{margin-bottom:8px;font-size:20px}
+.card p{color:var(--muted);font-size:15px}
+.card .tag{display:inline-block;padding:2px 12px;border-radius:20px;font-size:13px;margin:12px 6px 0 0;font-weight:700;background:rgba(139,92,246,.18);color:#ddd6fe}
+.card .go{display:inline-block;margin-top:16px;font-weight:700;color:var(--gold)}
+.i-gold{background:linear-gradient(135deg,rgba(245,197,66,.3),rgba(251,146,60,.18))}
+.i-violet{background:linear-gradient(135deg,rgba(139,92,246,.35),rgba(236,72,153,.18))}
+.i-cyan{background:linear-gradient(135deg,rgba(34,211,238,.3),rgba(52,211,153,.16))}
+.i-pink{background:linear-gradient(135deg,rgba(236,72,153,.32),rgba(139,92,246,.18))}
+.i-green{background:linear-gradient(135deg,rgba(52,211,153,.3),rgba(34,211,238,.15))}
+.i-orange{background:linear-gradient(135deg,rgba(251,146,60,.32),rgba(245,197,66,.16))}
+.skills{display:flex;flex-wrap:wrap;gap:10px}
+.skill{padding:9px 18px;border-radius:999px;font-weight:600;font-size:15px;border:1px solid var(--line);background:var(--card)}
+.skill:nth-child(6n+1){color:#fde68a}.skill:nth-child(6n+2){color:#fbcfe8}.skill:nth-child(6n+3){color:#a5f3fc}.skill:nth-child(6n+4){color:#ddd6fe}.skill:nth-child(6n+5){color:#a7f3d0}.skill:nth-child(6n+6){color:#fed7aa}
+.panel{background:linear-gradient(135deg,rgba(139,92,246,.17),rgba(236,72,153,.09) 55%,rgba(34,211,238,.09));border:1px solid var(--line);border-radius:24px;padding:36px}
+.panel ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px 28px;margin-top:18px}
+.panel li{color:var(--muted);padding-left:28px;position:relative}
+.panel li::before{content:"◆";position:absolute;left:0;color:var(--pink)}
+.panel li b{color:var(--text)}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.links a{border:1px solid var(--line);border-radius:20px;padding:26px;text-align:center;font-weight:700;font-size:18px;transition:transform .15s}
+.links a:hover{transform:translateY(-4px)}
+.links a small{display:block;color:var(--muted);font-weight:400;margin-top:5px;font-size:14px}
+.links a:nth-child(1){background:linear-gradient(150deg,rgba(34,211,238,.2),rgba(139,92,246,.12))}
+.links a:nth-child(2){background:linear-gradient(150deg,rgba(236,72,153,.22),rgba(251,146,60,.1))}
+.links a:nth-child(3){background:linear-gradient(150deg,rgba(245,197,66,.22),rgba(236,72,153,.1))}
+.links a:nth-child(4){background:linear-gradient(150deg,rgba(52,211,153,.2),rgba(34,211,238,.1))}
+footer{border-top:1px solid var(--line);padding:34px 0;text-align:center;color:var(--muted);font-size:14px}
+footer a{color:#fbcfe8}
+@media(max-width:680px){.hero h1{font-size:38px}.navlinks{display:none}h2{font-size:28px}.panel{padding:24px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+<div class="logo">Radiul Islam <span>Ratul</span></div>
+<div class="navlinks">
+<a href="#about">আমার সম্পর্কে</a><a href="#projects">Project</a><a href="#skills">Skill</a><a href="#work">কাজের ক্ষেত্র</a><a href="#contact">যোগাযোগ</a><a href="index.html">PerkVault</a>
+</div>
+</nav></div></header>
+
+<div class="hero">
+<div class="blob" style="width:420px;height:420px;background:#8b5cf6;top:-170px;left:-120px"></div>
+<div class="blob" style="width:380px;height:380px;background:#ec4899;top:-130px;right:-110px"></div>
+<div class="blob" style="width:300px;height:300px;background:#22d3ee;bottom:-170px;left:42%"></div>
+<div class="wrap">
+<div class="avatar">R</div>
+<span class="badge">🇧🇩 Bangladesh · App Builder · Digital Entrepreneur · Creator</span>
+<h1>Radiul Islam <span class="grad">Ratul</span></h1>
+<div class="role">Founder of PerkVault · Builder of PerkVault AC · MR. Unknown Gamerz</div>
+<p>আমি নিজের idea থেকে product বানাই, community চালাই, আর মানুষের আসল সমস্যার সহজ সমাধান খুঁজি। হিসাবের app থেকে gaming content — প্রতিটা কাজেই একটাই লক্ষ্য: কাজের জিনিস, সৎভাবে, মানুষের উপকারে।</p>
+<a class="btn main" href="#projects">🚀 আমার Project দেখুন</a>
+<a class="btn gold" href="index.html">🏢 PerkVault Website</a>
+<a class="btn ghost" href="https://github.com/R4D1UL">💻 GitHub Profile</a>
+<div class="chips">
+<div class="chip"><b>PerkVault</b><small>নিজের প্রতিষ্ঠিত উদ্যোগ</small></div>
+<div class="chip"><b>PerkVault AC</b><small>live accounting app</small></div>
+<div class="chip"><b>Verified Creator</b><small>Supercell Creator program</small></div>
+<div class="chip"><b>4+ Platform</b><small>YouTube · Facebook · Instagram · TikTok</small></div>
+</div>
+</div></div>
+
+<section id="about"><div class="wrap">
+<div class="kicker">About Me</div>
+<h2>আমি <span>কে, কী করি?</span></h2>
+<p class="sub">আমি Radiul Islam Ratul — Bangladesh থেকে কাজ করা একজন তরুণ উদ্যোক্তা, app builder ও content creator। Digital service-এর জগতে কাজ করতে গিয়ে দেখেছি, মানুষ সবচেয়ে বেশি ঠকে বিশ্বাসের জায়গায় আর হিসাবের গরমিলে। সেই অভিজ্ঞতা থেকেই PerkVault-এর জন্ম — নিরাপদ digital service আর নিজের তৈরি হিসাবের app নিয়ে। পাশাপাশি gaming content বানাই, একাধিক Facebook Page ও community পরিচালনা করি, আর AI automation দিয়ে ছোট ছোট system গড়ে তুলি যাতে কাজ হয় দ্রুত ও নির্ভুল।</p>
+<div class="grid">
+<div class="card"><div class="icon i-gold">🏢</div><h3>উদ্যোক্তা</h3><p>PerkVault-এর founder হিসেবে digital rewards, gift card, premium subscription, Telegram Stars, virtual card, game top-up ও crypto/dollar service পরিচালনা করি।</p></div>
+<div class="card"><div class="icon i-violet">📱</div><h3>App Builder</h3><p>Idea থেকে launch পর্যন্ত নিজে product বানাই — feature planning, security design, phone testing, version release ও user feedback অনুযায়ী update।</p></div>
+<div class="card"><div class="icon i-pink">🎮</div><h3>Content Creator</h3><p>MR. Unknown Gamerz channel-এ gaming shorts বানাই YouTube, Facebook, Instagram ও TikTok-এ। Supercell-এর Verified Creator।</p></div>
+<div class="card"><div class="icon i-cyan">👥</div><h3>Community Leader</h3><p>Facebook Page/Group ও Telegram channel/group পরিচালনা, moderation, member support আর নিরাপদ admin deal mediation।</p></div>
+</div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+<div class="kicker">Featured Projects</div>
+<h2>আমার <span>Projectসমূহ</span></h2>
+<p class="sub">যেসব কাজ এখন live আছে ও মানুষ ব্যবহার করছে।</p>
+<div class="grid">
+<div class="card"><div class="icon i-gold">🔐</div><h3>PerkVault AC</h3><p>Personal ও business হিসাবের app — Taka ও Dollar আলাদা bucket, Gmail login, Google Drive sync, AES-GCM encrypted card/bank vault, fingerprint unlock, sequential User ID, wallet ও calculator। Telegram channel থেকে সম্পূর্ণ free download।</p><span class="tag">v3.7.7 live</span><span class="tag">Android App</span><br><a class="go" href="https://t.me/perkvaultac">⬇ Download করুন →</a></div>
+<div class="card"><div class="icon i-violet">🏢</div><h3>PerkVault</h3><p>Digital rewards ও services উদ্যোগ — gift card/GPC, premium subscription, Telegram Stars, virtual card, game top-up, crypto/dollar service আর 10% fee-তে নিরাপদ admin deal system।</p><span class="tag">Digital Services</span><span class="tag">Admin Deal</span><br><a class="go" href="index.html">🌐 Website দেখুন →</a></div>
+<div class="card"><div class="icon i-pink">🎮</div><h3>MR. Unknown Gamerz</h3><p>Gaming shorts channel — আসল gameplay clip, নিজের edit, hook ও banner দিয়ে প্রতিদিনের short-form content। Clash of Clans, Clash Royale ও Hay Dayসহ নানা game।</p><span class="tag">Verified Supercell Creator</span><span class="tag">Gaming Shorts</span><br><a class="go" href="https://www.youtube.com/@MR.UNKNOWNGAMERZ4">▶ YouTube Channel →</a></div>
+<div class="card"><div class="icon i-cyan">🤖</div><h3>Telegram Bot & Automation</h3><p>PerkVault AC support bot — instant reply, download/update/feature menu, inline button ও new-member welcome, Cloudflare Workers-এ চলা auto-responder systemসহ।</p><span class="tag">Telegram Bot</span><span class="tag">Cloudflare Workers</span><br><a class="go" href="https://t.me/perkvaultacbot">🤖 Bot ব্যবহার করুন →</a></div>
+<div class="card"><div class="icon i-orange">🎬</div><h3>CineGame BD</h3><p>বাংলাদেশের সিনেমা, gaming ও বড় আন্তর্জাতিক movie/game-এর তাজা খবর নিয়ে Facebook Page — reels ও photo post, নিজের caption ও poster designসহ।</p><span class="tag">Facebook Page</span><span class="tag">Entertainment News</span></div>
+<div class="card"><div class="icon i-green">⭐</div><h3>Thala Fans Club Bangladesh</h3><p>Ajith Kumar ভক্তদের জন্য Facebook Page ও group — update, reels ও photo-memory post, যাচাই করা আসল ছবি/পোস্টার দিয়ে।</p><span class="tag">Fan Community</span><span class="tag">Facebook Page</span></div>
+</div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+<div class="kicker">Skills</div>
+<h2>আমার <span>Skillসমূহ</span></h2>
+<p class="sub">বই পড়ে নয় — প্রতিদিনের আসল কাজ করতে করতে শেখা skill।</p>
+<div class="skills">
+<span class="skill">📱 App Product Building</span>
+<span class="skill">🔐 Security-minded Design</span>
+<span class="skill">📊 Accounting Systems</span>
+<span class="skill">🏢 Digital Business Operations</span>
+<span class="skill">💱 Crypto & Dollar Services</span>
+<span class="skill">🛡️ Admin Deal Mediation</span>
+<span class="skill">👥 Community Management</span>
+<span class="skill">🎬 Short-form Video Editing</span>
+<span class="skill">🤖 AI-assisted Automation</span>
+<span class="skill">✈️ Telegram Bot Development</span>
+<span class="skill">☁️ Cloudflare Workers</span>
+<span class="skill">🎨 Poster Design</span>
+<span class="skill">✍️ Bengali Copywriting</span>
+<span class="skill">🎮 Gaming Content Creation</span>
+<span class="skill">📣 Social Media Management</span>
+<span class="skill">🧪 Phone Testing & QC</span>
+</div>
+</div></section>
+
+<section id="work"><div class="wrap">
+<div class="panel">
+<div class="kicker">What I Do — A to Z</div>
+<h2>আমার কাজের <span>পুরো ছবি</span></h2>
+<p style="color:var(--muted)">এক নজরে আমার সব কাজের ক্ষেত্র:</p>
+<ul>
+<li><b>PerkVault পরিচালনা:</b> digital rewards, gift card/GPC, premium subscription, Telegram Stars, virtual card ও game top-up service।</li>
+<li><b>নিরাপদ লেনদেন:</b> ক্রেতা-বিক্রেতার মধ্যে admin deal mediation — পরিষ্কার নিয়ম, 10% fee, screenshot proof।</li>
+<li><b>App তৈরি:</b> PerkVault AC-এর feature, security, release ও user support — idea থেকে update পর্যন্ত।</li>
+<li><b>Automation:</b> Telegram support bot, instant auto-reply, Cloudflare Workers ও AI-assisted workflow।</li>
+<li><b>Content তৈরি:</b> gaming shorts editing, hook/banner design, caption লেখা, multi-platform publishing।</li>
+<li><b>Page ও community:</b> CineGame BD, Thala Fans Club Bangladeshসহ একাধিক Page/Group-এর post, moderation ও member support।</li>
+<li><b>Crypto জ্ঞান:</b> Binanceসহ exchange, P2P নিরাপত্তা, reward campaign ও dollar service-এর বাস্তব অভিজ্ঞতা।</li>
+<li><b>Design ও লেখা:</b> social media poster, Bengali caption ও promotional copy নিজে তৈরি করি।</li>
+</ul>
+</div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+<div class="kicker">Connect</div>
+<h2>যোগাযোগ <span>করুন</span></h2>
+<p class="sub">কাজ, service বা app সংক্রান্ত যেকোনো প্রয়োজনে official channelগুলোতেই যোগাযোগ করুন — নিরাপত্তার জন্য password/OTP কখনো কারও সঙ্গে share করবেন না।</p>
+<div class="links">
+<a href="https://t.me/perkvaultac">📢 Telegram Channel<small>@perkvaultac — PerkVault AC download ও update</small></a>
+<a href="https://t.me/perkvaultacgroup">👥 Community Group<small>@perkvaultacgroup — প্রশ্ন ও আলোচনা</small></a>
+<a href="https://github.com/R4D1UL">💻 GitHub<small>github.com/R4D1UL — code ও project</small></a>
+<a href="https://www.youtube.com/@MR.UNKNOWNGAMERZ4">▶ YouTube<small>MR. Unknown Gamerz — gaming shorts</small></a>
+</div>
+<p style="text-align:center;color:var(--muted);margin-top:26px">Business WhatsApp: <b style="color:var(--text)">01332486759</b> · Support Bot: <a href="https://t.me/perkvaultacbot" style="color:var(--gold)">@perkvaultacbot</a></p>
+</div></section>
+
+<footer><div class="wrap">
+© 2026 Radiul Islam Ratul — Founder of PerkVault. Building useful things for real people. 🇧🇩<br>
+<a href="index.html">PerkVault Website</a> · <a href="privacy.html">Privacy Policy</a> · <a href="https://github.com/R4D1UL">GitHub</a>
+</div></footer>
+</body>
+</html>
